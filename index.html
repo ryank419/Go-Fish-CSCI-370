@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Go Fish! — Cartoon Card Game</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="game-shell" id="app">
+    <header class="topbar">
+      <div class="logo">🐠 GO <span>FISH!</span></div>
+      <div class="status-pill" id="status-pill">READY TO PLAY</div>
+    </header>
+
+    <section class="setup" id="setup">
+      <div class="hero">🐟 ⭐ 🦀</div>
+      <h1>Let's go fishing!</h1>
+      <p class="intro">Collect matching sets of four cards. Ask opponents for cards you need. If they don't have them... GO FISH!</p>
+
+      <div class="setting">
+        <label>HOW MANY CPU OPPONENTS?</label>
+        <div class="choices" id="cpu-choices">
+          <button class="choice active" data-value="1">1 CPU</button>
+          <button class="choice" data-value="2">2 CPUs</button>
+          <button class="choice" data-value="3">3 CPUs</button>
+        </div>
+      </div>
+
+      <div class="setting">
+        <label>CPU DIFFICULTY</label>
+        <div class="choices" id="difficulty-choices">
+          <button class="choice active" data-value="easy">Easy</button>
+          <button class="choice" data-value="medium">Medium</button>
+          <button class="choice" data-value="hard">Hard</button>
+        </div>
+        <p class="difficulty-description" id="difficulty-description">Easy: relaxed opponents who make mostly random choices.</p>
+      </div>
+
+      <button class="primary-button" id="start-button">DEAL THE CARDS! 🃏</button>
+    </section>
+
+    <section class="table-area" id="game" hidden>
+      <div class="opponents" id="opponents"></div>
+
+      <div class="center-table">
+        <div class="pile">
+          <div class="deck-card" id="deck-visual">★</div>
+          <div class="pile-label">DRAW PILE</div>
+          <div class="pile-count" id="deck-count">52 cards</div>
+        </div>
+        <div class="pile">
+          <div class="book-stack" id="book-visual">📚</div>
+          <div class="pile-label">COMPLETED SETS</div>
+          <div class="pile-count" id="book-count">0 sets</div>
+        </div>
+      </div>
+
+      <div class="status-message" id="status-message" aria-live="polite">Your turn! Select a card and an opponent.</div>
+
+      <section class="hand-panel">
+        <div class="hand-heading">
+          <strong>🧺 YOUR HAND <span id="hand-count"></span></strong>
+          <span class="hand-hint" id="hand-hint">Select a card and an opponent</span>
+        </div>
+        <div class="hand" id="hand"></div>
+        <div class="actions">
+          <button class="ask-button" id="ask-button" disabled>ASK FOR THIS CARD</button>
+          <button class="secondary-button" id="new-game-button">New game</button>
+        </div>
+      </section>
+
+      <div class="books-list" id="books-list"></div>
+      <div class="scores" id="scores"></div>
+      <p class="footer-note">Collect all four cards of a kind to make a set. The player with the most sets wins!</p>
+    </section>
+
+    <div class="modal-host" id="modal-host" hidden></div>
+  </main>
+</body>
+</html>
